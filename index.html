@@ -10,6 +10,25 @@
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
     <meta name="theme-color" content="#ffffff">
     <link rel="stylesheet" href="styles.css">
+    <style>
+        .stats-with-image { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 280px); align-items: center; gap: 2rem; }
+        .stats-with-image img { display: block; width: 100%; max-height: 280px; object-fit: cover; border-radius: 18px; }
+        .feature-modal { display: none; position: fixed; z-index: 10000; inset: 0; overflow-y: auto; padding: 24px; background: rgba(15, 20, 32, .72); }
+        .feature-modal-content { position: relative; max-width: 620px; margin: 5vh auto; padding: 30px; border-radius: 22px; background: #fff; color: #172033; box-shadow: 0 24px 80px rgba(0,0,0,.28); text-align: center; }
+        .feature-modal-content h2 { margin-top: 0; }
+        .feature-modal-content ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; padding: 0; list-style: none; text-align: left; }
+        .feature-modal-content li { padding: 14px; border-radius: 12px; background: #f3f5f8; }
+        .feature-modal-close { position: absolute; top: 10px; right: 14px; border: 0; background: transparent; font-size: 30px; cursor: pointer; }
+        .sad-face { display: inline-block; margin: 8px 0 14px; font-size: 76px; line-height: 1; filter: drop-shadow(0 10px 6px rgba(0,0,0,.22)); animation: sad-float 1.8s ease-in-out infinite; }
+        @keyframes sad-float { 0%, 100% { transform: translateY(0) rotate(-5deg) scale(1); } 50% { transform: translateY(-12px) rotate(5deg) scale(1.08); } }
+        .broker-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 18px; margin-top: 26px; }
+        .broker-card { display: flex; min-height: 190px; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; border: 1px solid rgba(30,40,60,.12); border-radius: 18px; color: inherit; text-decoration: none; text-align: center; transition: transform .2s ease, box-shadow .2s ease; }
+        .broker-card:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(0,0,0,.12); }
+        .broker-card img { width: 112px; height: 112px; object-fit: contain; }
+        .social-link { display: inline-flex; gap: 8px; align-items: center; }
+        @media (max-width: 640px) { .stats-with-image { grid-template-columns: 1fr; } .stats-with-image img { max-height: 320px; } .feature-modal-content { padding: 28px 20px; } }
+        @media (prefers-reduced-motion: reduce) { .sad-face { animation: none; } }
+    </style>
 </head>
 <body>
     <div class="intro-overlay" aria-hidden="true">
@@ -76,10 +95,14 @@
         <div class="container">
             <p class="section-kicker">01 / Performance</p>
             <h2 class="section-title">Trading Performance</h2>
-            <div class="stats">
-                <h3>Total Pips Captured</h3>
-                <div class="stats-value">2,500+</div>
-                <div class="stats-desc">This week alone</div>
+            <div class="stats stats-with-image">
+                <div>
+                    <h3>Total Pips Captured</h3>
+                    <div class="stats-value">2,500+</div>
+                    <div class="stats-desc">This week alone</div>
+                    <p><strong>Man of the Year — International Trade</strong></p>
+                </div>
+                <img src="founder.png" alt="Kimkay FX Academy founder — Man of the Year, International Trade" width="440" height="566" loading="lazy" onerror="this.hidden = true">
             </div>
         </div>
     </section>
@@ -91,7 +114,6 @@
                 <h2 class="section-title">Mentorship Courses</h2>
                 <p>Choose from our comprehensive trading programs designed for all skill levels</p>
             </div>
-            
             <div class="course-grid">
                 <div class="course-card">
                     <div class="course-header">
@@ -99,38 +121,28 @@
                         <div class="course-price">$15 <span>minimum</span></div>
                         <p>Professional account management services</p>
                     </div>
-                    <div class="course-body">
-                        <ul class="course-features">
-                            <li><i class="fas fa-check-circle"></i> Professional fund management</li>
-                            <li><i class="fas fa-check-circle"></i> Risk management strategies</li>
-                            <li><i class="fas fa-check-circle"></i> Regular performance reports</li>
-                            <li><i class="fas fa-check-circle"></i> Dedicated account manager</li>
-                        </ul>
-                    </div>
-                    <div class="course-footer">
-                        <button class="btn btn-primary btn-block enroll-btn" data-course="Account Management" data-price="15">Enroll Now</button>
-                    </div>
+                    <div class="course-body"><ul class="course-features">
+                        <li><i class="fas fa-check-circle"></i> Professional fund management</li>
+                        <li><i class="fas fa-check-circle"></i> Risk management strategies</li>
+                        <li><i class="fas fa-check-circle"></i> Regular performance reports</li>
+                        <li><i class="fas fa-check-circle"></i> Dedicated account manager</li>
+                    </ul></div>
+                    <div class="course-footer"><button class="btn btn-primary btn-block enroll-btn" data-course="Account Management" data-price="15">Enroll Now</button></div>
                 </div>
-
                 <div class="course-card">
                     <div class="course-header">
                         <h3 class="course-title">Mentorship Program</h3>
                         <div class="course-price">$80 <span>one-time</span></div>
                         <p>Comprehensive trading mentorship program</p>
                     </div>
-                    <div class="course-body">
-                        <ul class="course-features">
-                            <li><i class="fas fa-check-circle"></i> One-on-one mentorship</li>
-                            <li><i class="fas fa-check-circle"></i> Advanced trading strategies</li>
-                            <li><i class="fas fa-check-circle"></i> Market analysis techniques</li>
-                            <li><i class="fas fa-check-circle"></i> Lifetime access to resources</li>
-                        </ul>
-                    </div>
-                    <div class="course-footer">
-                        <button class="btn btn-primary btn-block enroll-btn" data-course="Mentorship Program" data-price="80">Enroll Now</button>
-                    </div>
+                    <div class="course-body"><ul class="course-features">
+                        <li><i class="fas fa-check-circle"></i> One-on-one mentorship</li>
+                        <li><i class="fas fa-check-circle"></i> Advanced trading strategies</li>
+                        <li><i class="fas fa-check-circle"></i> Market analysis techniques</li>
+                        <li><i class="fas fa-check-circle"></i> Lifetime access to resources</li>
+                    </ul></div>
+                    <div class="course-footer"><button class="btn btn-primary btn-block enroll-btn" data-course="Mentorship Program" data-price="80">Enroll Now</button></div>
                 </div>
-                
                 <div class="course-card">
                     <div class="course-header">
                         <div class="popular-badge">BEST VALUE</div>
@@ -138,36 +150,34 @@
                         <div class="course-price">$75 <span>one-time</span></div>
                         <p>Lifetime access to all VIP features and resources</p>
                     </div>
-                    <div class="course-body">
-                        <ul class="course-features">
-                            <li><i class="fas fa-check-circle"></i> All VIP features</li>
-                            <li><i class="fas fa-check-circle"></i> Lifetime access</li>
-                            <li><i class="fas fa-check-circle"></i> Exclusive trading signals</li>
-                            <li><i class="fas fa-check-circle"></i> Priority support</li>
-                        </ul>
-                    </div>
-                    <div class="course-footer">
-                        <button class="btn btn-primary btn-block enroll-btn" data-course="VVIP Lifetime" data-price="75">Enroll Now</button>
-                    </div>
+                    <div class="course-body"><ul class="course-features">
+                        <li><i class="fas fa-check-circle"></i> All VIP features</li>
+                        <li><i class="fas fa-check-circle"></i> Lifetime access</li>
+                        <li><i class="fas fa-check-circle"></i> Exclusive trading signals</li>
+                        <li><i class="fas fa-check-circle"></i> Priority support</li>
+                    </ul></div>
+                    <div class="course-footer"><button class="btn btn-primary btn-block enroll-btn" data-course="VVIP Lifetime" data-price="75">Enroll Now</button></div>
                 </div>
-                
                 <div class="course-card">
                     <div class="course-header">
                         <h3 class="course-title">Weekly Access</h3>
                         <div class="course-price">$15 <span>per week</span></div>
                         <p>Weekly access to trading signals and resources</p>
                     </div>
-                    <div class="course-body">
-                        <ul class="course-features">
-                            <li><i class="fas fa-check-circle"></i> Weekly trading signals</li>
-                            <li><i class="fas fa-check-circle"></i> Market analysis updates</li>
-                            <li><i class="fas fa-check-circle"></i> Basic support</li>
-                            <li><i class="fas fa-check-circle"></i> Renews weekly</li>
-                        </ul>
+                    <div class="course-body"><ul class="course-features">
+                        <li><i class="fas fa-check-circle"></i> Weekly trading signals</li>
+                        <li><i class="fas fa-check-circle"></i> Market analysis updates</li>
+                        <li><i class="fas fa-check-circle"></i> Basic support</li>
+                        <li><i class="fas fa-check-circle"></i> Renews weekly</li>
+                    </ul></div>
+                    <div class="course-footer"><button class="btn btn-primary btn-block enroll-btn" data-course="Weekly Access" data-price="15">Enroll Now</button></div>
+                </div>
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3 class="course-title">Website Mentorship</h3>
+                        <p>Learn more about our mentorship classes and signals.</p>
                     </div>
-                    <div class="course-footer">
-                        <button class="btn btn-primary btn-block enroll-btn" data-course="Weekly Access" data-price="15">Enroll Now</button>
-                    </div>
+                    <div class="course-footer"><button class="btn btn-primary btn-block" id="learnMentorshipBtn" type="button">Learn</button></div>
                 </div>
             </div>
         </div>
@@ -179,7 +189,7 @@
             <h2 class="section-title">Investment Opportunities</h2>
             <div class="stats">
                 <h3>Start Investing with Kimkay FX Academy</h3>
-                <div class="stats-value">from $200</div>
+                <div class="stats-value">from $350</div>
                 <div class="stats-desc">Earn passive income with expert-managed accounts</div>
             </div>
         </div>
@@ -192,13 +202,27 @@
             <a href="#courses" class="btn btn-primary">Get Started Today</a>
         </div>
     </section>
-    
+
     <section class="join-section">
         <div class="container">
             <div class="join-container">
                 <h2>Create Your Trading Account Now</h2>
-                <p>Connect with Kimkay FX Academy to get started.</p>
-                <a href="https://wa.me/263710954542" class="btn btn-primary">
+                <p>Choose a broker below to create your trading account.</p>
+                <div class="broker-grid">
+                    <a class="broker-card" href="https://deriv.com/" target="_blank" rel="noopener noreferrer" aria-label="Click to create a Deriv account">
+                        <img src="https://sanimgcdn.com/u/f05909b01b2a1fc0b459d02ed638050.jpg" alt="Deriv" width="447" height="447" loading="lazy" style="max-width:100%;height:auto;">
+                        <strong>Click to create account — Deriv</strong>
+                    </a>
+                    <a class="broker-card" href="https://track.gowt.me/visit/?bta=39316&amp;brand=weltrade" target="_blank" rel="noopener noreferrer" aria-label="Open Weltrade">
+                        <img src="https://sanimgcdn.com/u/959c76401a393b9458c29c3fb59a3923.jpg" alt="Weltrade" width="500" height="500" loading="lazy" style="max-width:100%;height:auto;">
+                        <strong>Weltrade</strong>
+                    </a>
+                    <a class="broker-card" href="https://one.toexness.com/a/8to1pd2rp5" target="_blank" rel="noopener noreferrer" aria-label="Open Exness">
+                        <img src="https://sanimgcdn.com/u/aca638fd87df9d8617eb8dfe69218cbd.jpg" alt="Exness" width="163" height="148" loading="lazy" style="max-width:100%;height:auto;">
+                        <strong>Exness</strong>
+                    </a>
+                </div>
+                <a href="https://wa.me/263779894763" class="btn btn-primary" style="margin-top:24px">
                     <i class="fas fa-user-plus"></i> Join Now
                 </a>
                 <figure class="founder">
@@ -208,7 +232,6 @@
             </div>
         </div>
     </section>
-
     </main>
 
     <footer>
@@ -218,26 +241,24 @@
                     <h3>Kimkay FX Academy</h3>
                     <p>Forex mentorship and proven strategies from a professional trader.</p>
                 </div>
-                
                 <div class="footer-column">
                     <h3>Courses</h3>
                     <ul class="footer-links">
-                        <li><a href="#">Account Management</a></li>
-                        <li><a href="#">Mentorship Program</a></li>
-                        <li><a href="#">VVIP Lifetime</a></li>
-                        <li><a href="#">Weekly Access</a></li>
+                        <li><a href="#courses">Account Management</a></li>
+                        <li><a href="#courses">Mentorship Program</a></li>
+                        <li><a href="#courses">VVIP Lifetime</a></li>
+                        <li><a href="#courses">Weekly Access</a></li>
                     </ul>
                 </div>
-                
                 <div class="footer-column">
                     <h3>Contact Us</h3>
                     <ul class="footer-links">
-                        <li><a href="https://wa.me/263710954542" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp: +263710954542</a></li>
-                        <li><a href="tel:+263710954542"><i class="fas fa-phone"></i> Direct Call: +263710954542</a></li>
-                        <li><a href="https://wa.me/263710954542" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp Channel</a></li>
+                        <li><a href="https://wa.me/263779894763" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> WhatsApp: +263 779 894 763</a></li>
+                        <li><a href="tel:+263779894763"><i class="fas fa-phone"></i> Direct Call: +263 779 894 763</a></li>
+                        <li><a href="mailto:mandembwepolite@gmail.com"><i class="fas fa-envelope"></i> mandembwepolite@gmail.com</a></li>
+                        <li><a class="social-link" href="https://www.instagram.com/real_boss_kimkay_fx/" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i> Instagram: @real_boss_kimkay_fx</a></li>
                     </ul>
                 </div>
-                
                 <div class="footer-column">
                     <h3>Legal</h3>
                     <ul class="footer-links">
@@ -247,7 +268,6 @@
                     </ul>
                 </div>
             </div>
-            
             <div class="copyright">
                 <p>© 2026 Kimkay FX Academy. All rights reserved. Trading involves substantial risk.</p>
             </div>
@@ -260,40 +280,45 @@
                 <h2>Payment</h2>
                 <p>Kimkay FX Academy</p>
             </div>
-            
             <div class="modal-body">
                 <h3>Request Account Details</h3>
-                
-                <div class="payment-methods">
-                    <div class="payment-method">
-                        <h3>Bank Transfer & Mobile Money</h3>
-                        <p>Contact us for account details via WhatsApp</p>
-                    </div>
-                </div>
-                
+                <div class="payment-methods"><div class="payment-method">
+                    <h3>Bank Transfer &amp; Mobile Money</h3>
+                    <p>Contact us for account details via WhatsApp</p>
+                </div></div>
                 <div class="instructions">
                     <h3>Payment Instructions</h3>
                     <ul>
                         <li>Request account details via WhatsApp</li>
                         <li>Use the exact amount: $<span id="coursePrice">15</span></li>
-                        <li>Send payment confirmation screenshot to WhatsApp: +263710954542</li>
+                        <li>Send payment confirmation screenshot to WhatsApp: +263779894763</li>
                         <li>Include your full name and selected course in the message</li>
                         <li>Access details will be sent within 24 hours of payment confirmation</li>
                     </ul>
                 </div>
-                
                 <div class="whatsapp-section">
                     <h3>Request Account Details</h3>
-                    <button class="btn whatsapp-btn" id="whatsappBtn">
-                        <i class="fab fa-whatsapp"></i> Request via WhatsApp
-                    </button>
-                    <button class="btn btn-primary btn-block" id="requestDetailsBtn">Request Account Details</button>
+                    <button class="btn whatsapp-btn" id="whatsappBtn" type="button"><i class="fab fa-whatsapp"></i> Request via WhatsApp</button>
+                    <button class="btn btn-primary btn-block" id="requestDetailsBtn" type="button">Request Account Details</button>
                 </div>
             </div>
-            
-            <div class="modal-footer">
-                <button class="btn btn-back" id="backBtn">Back to Courses</button>
-            </div>
+            <div class="modal-footer"><button class="btn btn-back" id="backBtn" type="button">Back to Courses</button></div>
+        </div>
+    </div>
+
+    <div class="feature-modal" id="mentorshipModal" role="dialog" aria-modal="true" aria-labelledby="mentorshipModalTitle">
+        <div class="feature-modal-content">
+            <button class="feature-modal-close" id="closeMentorshipModal" type="button" aria-label="Close">&times;</button>
+            <h2 id="mentorshipModalTitle">Feature coming soon</h2>
+            <div class="sad-face" role="img" aria-label="Sad face">🥺</div>
+            <p>Our website mentorship feature is coming soon. Here are our current classes and signals:</p>
+            <ul>
+                <li><strong>$150</strong> — Lifetime mentorship</li>
+                <li><strong>$10</strong> — Weekly signals</li>
+                <li><strong>$15</strong> — Bi-weekly signals</li>
+                <li><strong>$60</strong> — Lifetime signals</li>
+                <li><strong>$30</strong> — Monthly signals</li>
+            </ul>
         </div>
     </div>
 
@@ -305,48 +330,63 @@
             const backBtn = document.getElementById('backBtn');
             const whatsappBtn = document.getElementById('whatsappBtn');
             const requestDetailsBtn = document.getElementById('requestDetailsBtn');
+            const mentorshipModal = document.getElementById('mentorshipModal');
+            const learnMentorshipBtn = document.getElementById('learnMentorshipBtn');
+            const closeMentorshipModal = document.getElementById('closeMentorshipModal');
 
             let currentCourse = '';
             let currentPrice = '';
-            const whatsappNumber = '263710954542';
+            const whatsappNumber = '263779894763';
 
             enrollBtns.forEach(btn => {
                 btn.addEventListener('click', function() {
                     currentCourse = this.getAttribute('data-course');
                     currentPrice = this.getAttribute('data-price');
-                    
                     coursePrice.textContent = currentPrice;
-                    
                     modal.style.display = 'block';
                     document.body.style.overflow = 'hidden';
                 });
             });
-            
-            backBtn.addEventListener('click', function() {
+
+            function closePaymentModal() {
                 modal.style.display = 'none';
-                document.body.style.overflow = 'auto';
-            });
-            
+                document.body.style.overflow = '';
+            }
+            backBtn.addEventListener('click', closePaymentModal);
+
+            function openMentorshipModal() {
+                mentorshipModal.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+                closeMentorshipModal.focus();
+            }
+            function closeMentorshipFeature() {
+                mentorshipModal.style.display = 'none';
+                document.body.style.overflow = '';
+                learnMentorshipBtn.focus();
+            }
+            learnMentorshipBtn.addEventListener('click', openMentorshipModal);
+            closeMentorshipModal.addEventListener('click', closeMentorshipFeature);
+
             window.addEventListener('click', function(e) {
-                if (e.target === modal) {
-                    modal.style.display = 'none';
-                    document.body.style.overflow = 'auto';
+                if (e.target === modal) closePaymentModal();
+                if (e.target === mentorshipModal) closeMentorshipFeature();
+            });
+            window.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    if (mentorshipModal.style.display === 'block') closeMentorshipFeature();
+                    if (modal.style.display === 'block') closePaymentModal();
                 }
             });
-            
+
             whatsappBtn.addEventListener('click', function() {
                 const message = `Hello Kimkay FX Academy, I am interested in the ${currentCourse} course priced at $${currentPrice}. Please send me your account details. My name is [Your Full Name].`;
-                const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
-                window.open(whatsappUrl, '_blank');
+                window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
             });
-
             requestDetailsBtn.addEventListener('click', function() {
                 const message = `Hello Kimkay FX Academy, I would like to request account details for the ${currentCourse} course. My name is [Your Full Name].`;
-                const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
-                window.open(whatsappUrl, '_blank');
+                window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
             });
         });
-
     </script>
 </body>
 </html>
