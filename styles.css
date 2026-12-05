@@ -141,7 +141,7 @@ nav a:hover, .footer-links a:hover { color: var(--blue); text-decoration: underl
 .cta p, .join-section p { margin: 14px auto 23px; max-width: 58ch; }
 .join-container { max-width: 710px; margin-inline: auto; }
 .founder { margin-top: 38px; }
-.founder-photo { display: block; width: min(220px, 100%); height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; margin-inline: auto; border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+.founder-photo { display: block; width: min(220px, 100%); height: auto; margin-inline: auto; border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
 .founder-credit { margin-top: 10px; color: var(--muted); }
 
 footer { padding-block: 45px 24px; border-top: 1px solid var(--line); }
@@ -175,7 +175,7 @@ footer { padding-block: 45px 24px; border-top: 1px solid var(--line); }
     animation: intro-exit 1.4s ease both;
 }
 .brand-reveal { display: grid; justify-items: center; gap: 23px; padding: 20px; text-align: center; animation: sculpture-in .55s ease-out both; }
-.brand-mark-large { width: 96px; height: 96px; border-radius: 26px; font-size: 2.45rem; }
+.brand-mark-large { width: 144px; height: 144px; border-radius: 26px; font-size: 2.45rem; }
 .brand-name { font: 600 clamp(1.7rem, 6vw, 3.4rem)/1 var(--heading); letter-spacing: -.05em; }
 @keyframes intro-exit {
     0%, 68% { visibility: visible; opacity: 1; }
